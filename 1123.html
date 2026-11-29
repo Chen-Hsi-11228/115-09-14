@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
     <head>
+        <meta charset="UTF-8">
         <title>1123-元素的生成與消失</title>
         <style>
             #board{
@@ -13,10 +14,6 @@
             .target{
                 position: absolute;
                 border-radius: 50%;
-                width: 50px;
-                height: 50px;
-                border-radius: 50%;
-                background-color: red;
             }
             #timebar{
                 width: 602px;
@@ -25,6 +22,7 @@
             }
         </style>
         <script>
+            var game_playing=false;
             function getElm(id){
                 return document.getElementById(id);
             }
@@ -40,10 +38,10 @@
             function newTarget(){
                 var t=document.createElement("div");
                 t.className="target";
-                t.w=getRandom(1,5);
+                t.score=getRandom(1,5);
                 t.h=t.w=(7-t.score)*10;
-                t.x=getRandom(0,game.board.w-t.w);
-                t.y=getRandom(0,game.board.h-t.h);
+                t.x=getRandom(0,board.w-t.w);
+                t.y=getRandom(0,board.h-t.h);
                 t.style.width=`${t.w}px`;
                 t.style.height=`${t.h}px`;
                 t.style.left=`${t.x}px`;
@@ -54,37 +52,52 @@
                 
             }
             function hit(){
+                if(!game_playing) return;
                 var elm=event.target;
                 game_score+=elm.score;
                 getElm("score").innerHTML=game_score;
                 elm.remove();
+                if(game_level < 10 && Math.floor(game_score/50) >= game_level) {
+				game_level++;
+				clearInterval(target_timer);
+				target_timer=setInterval(newTarget,1100 - game_level * 100);
+			    }
             }
             function game_init(){
                 board={w:600,h:600};
                 game_score=0;
+                game_level=1;
                 game_time_ms=60000;
             }
             function game_start(){
+                if(game_playing) return;
+			    game_playing=true;
                 game_init();
                 game_timer=setInterval(()=>{
-                    game_time_ms=100;
+                    game_time_ms-=100;
                     getElm("timebar").style.width=`${game_time_ms/100}px`;
                     if(game_time_ms<=0)game_stop();
-                })
+                },100)
                 target_timer=setInterval(newTarget,1000);
+                getElm("bgm").play();
             }
             function game_stop(){
                 if(!game_playing)return;
-                game_playing
+                game_playing=false;
                 clearInterval(target_timer);
+                clearInterval(game_timer);
+                getElm("bgm").pause();
             }
         </script>
     </head>
     <body>
         <div id="timebar"></div>
-        <div id="board"></div>
-        <div class="target" onclick="hit()"></div>
-        <div onclick="game_start()">遊戲開始</div>
-        <div onclick="game_stop()">遊戲結束</div>
+        <div id="board">
+            <div class="target" onclick="hit()"></div>
+        </div>
+        <audio loop id="bgm"><source src="bgm.mp3"></audio>
+        <div onclick="game_start();">遊戲開始</div>
+        <div onclick="game_stop();">遊戲結束</div>
+        分數：<span id="score">0</span>分
     </body>
 </html>
