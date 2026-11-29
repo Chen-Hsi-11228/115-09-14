@@ -10,7 +10,7 @@
         </style>
         <script>
             var timer_sec=0;/*全域變數*/
-            var timer_id=1;
+            var timer_id=-1;
 
             function timer_star(){
                 timer_id=setInterval(function(){
@@ -31,7 +31,7 @@
             function timer_stop(){
                 if(timer_id<0) return;
                 clearInterval(timer_id);
-                timer_id=1;
+                timer_id=-1;
                 
             }
             function timer_reset(){
@@ -44,21 +44,17 @@
                 return Math.floor(Math.random() * (max - min + 1)) + min;
             }
             function getlottery(){
-                setInterval(()=>{
-                    document.getElementById("lottery").innerHTML=getRandom(0,99);
-                },10);
-                
                 setTimeout(clearInterval,3000,setInterval(()=>{
                     var x=getRandom(0,99);
                     document.getElementById("lottery").innerHTML=((x<10)?"0":"")+x;
                 },100));
             }
             //-------------------------------------------------------------------
-            function getDice(img){
-            setTimeout(clearInterval,3000,
-               setInterval((img)=>{
-                img.src=`dices${getRandom(1,6)}.png`;
-               },50,event.target)
+            function getDice(){
+                setTimeout(clearInterval,3000,
+                    setInterval((img)=>{
+                        img.src=`pic/dices${getRandom(1,6)}.png`;
+                   },50,event.target)
                 );
             }
 
