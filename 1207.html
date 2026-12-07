@@ -2,7 +2,7 @@
 <html>
     <meta charset="UTF-8">
     <head>
-        <title>1207-鍵盤控制與人物移動</title>
+        <title>1207-鍵盤控制人物移動</title>
         <style>
             #map{
                 width: 800px;
@@ -20,7 +20,7 @@
                 height: 72px;
                 background-image: url("1207/sprite.png");
                 background-position-y: -288px;
-                animation: walk 0.7s infinite step(3) paused;/*走起來*/
+                animation: walk 0.7s infinite steps(3) paused;/*走起來*/
                 position: absolute;
             }
         </style>
@@ -30,17 +30,19 @@
                 if(role.direct.ArrowUp){
                     role.y = Math.max(0,role.y-1);
                 }else if(role.direct.ArrowDown){
-                    role.y = Math.min(000-72,role.y+1);
-                }else if(role.direct.ArrowLeft){
+                    role.y = Math.min(800-72,role.y+1);
+                }
+                if(role.direct.ArrowLeft){
                     role.x = Math.max(0,role.x-1);
                 }else if(role.direct.ArrowRight){
-                    role.x = Math.min(000-48,role.x+1);
+                    role.x = Math.min(800-48,role.x+1);
                 }
                 document.getElementById("role").style.left=`${role.x}px`;
                 document.getElementById("role").style.top=`${role.y}px`;/*設定位置*/
             }
             function mykeydown(ev){
                 ev.preventDefault();
+                document.getElementById("role").style.animationPlayState="running";
                 if(ev.key=="ArrowUp"){
                     role.direct.ArrowUp=1;
                     document.getElementById("role").style.backgroundPositionY="-504px";
@@ -77,6 +79,6 @@
         <div id="map">
             <div id="role"></div>
         </div>
-        <input id="in" onkeydown="mykeydown()" onkeyup="mykeyup()">
+        <input id="in" onkeydown="mykeydown()" onkeyup="mykeyup()">/*此行可省略*/
     </body>
 </html>
